@@ -1,94 +1,72 @@
-# SlimAI Zalo Agent
+# SlimAI Zalo Agent 1.3.0
 
-## Bộ skill độc lập 1.0.0 cho Windows
+Điều khiển Zalo cá nhân bằng trợ lý AI: chuẩn bị lời nhắn và ảnh, gửi trong phạm vi đã được phép, kết bạn theo yêu cầu và theo dõi phản hồi có bằng chứng.
 
-Đã có thêm bản skill đóng gói với bộ cài tự động, hướng dẫn trực quan, gửi text trước ảnh, nhật ký chống gửi trùng và theo dõi phản hồi.
+**Bản hiện hành đã được kiểm thử với Codex trên Windows x64.** Tích hợp ChatGPT web hoặc Claude chưa được xác minh; gói này không kèm MCP server hay kết nối một chạm với các ứng dụng đó. Bộ cài Windows không yêu cầu Zalo PC, Git hoặc Python.
 
-- [Tải bộ skill ZIP 1.0.0](distributions/slimai-zalo-agent/downloads/slimai-zalo-agent-1.0.0.zip).
-- [Hướng dẫn cài và sử dụng](distributions/slimai-zalo-agent/README.md).
-- [Mã nguồn và SKILL.md](distributions/slimai-zalo-agent/SKILL.md).
+## Cài nhanh bằng ZIP
 
-Giải nén ZIP, chạy `INSTALL.cmd`, rồi mở chat mới trong Codex và nhập `Dùng $slimai-zalo-agent giúp tôi bắt đầu.` Bộ cài tự chuẩn bị Node.js 24 LTS và thư viện; người dùng quét QR trên điện thoại để đăng nhập.
+1. Tải [slimai-zalo-agent-1.3.0.zip](distributions/slimai-zalo-agent/downloads/slimai-zalo-agent-1.3.0.zip) và giải nén vào một thư mục riêng.
+2. Mở thư mục `slimai-zalo-agent` vừa giải nén, chạy **INSTALL.cmd**. Bộ cài kiểm tra manifest, tự chuẩn bị Node 24 và thư viện theo lockfile, tạo 5 shortcut SlimAI rồi hướng dẫn bước tiếp theo.
+3. Nếu chưa có phiên hợp lệ, dùng Zalo trên điện thoại quét QR và xác nhận. Nếu đã chọn client CLI có phiên hợp lệ, dùng lại cấu hình đó; không sao chép cookie/token.
+4. Mở chat mới trong Codex và nhập: **“Dùng $slimai-zalo-agent, kiểm tra sẵn sàng và hướng dẫn tôi bắt đầu.”**
 
-Gói độc lập dùng runtime và thư mục dữ liệu riêng tại `%LOCALAPPDATA%\SlimAI\ZaloAgent`. Phiên tài khoản của gói này được lưu dạng JSON trong thư mục giới hạn ACL trên Windows; cần bảo vệ thư mục dữ liệu. Hướng dẫn CLI 0.1.3 và cơ chế lưu phiên trong kho khóa hệ điều hành nằm ở các phần bên dưới.
+Giữ nguyên các tệp trong gói, kể cả `checksums.sha256`. Bộ cài dừng nếu checksum sai hoặc có tệp ngoài manifest. Dữ liệu vận hành phải nằm ngoài thư mục skill. Có thể đối chiếu thêm [SHA-256 của ZIP](distributions/slimai-zalo-agent/downloads/slimai-zalo-agent-1.3.0.zip.sha256).
 
-Công cụ kết nối Zalo cho các tác vụ thường dùng trên Windows và macOS. Tài khoản cá nhân sử dụng giao diện không chính thức của Zalo; tài khoản có thể bị giới hạn hoặc phiên có thể ngừng hoạt động khi Zalo thay đổi hệ thống. Zalo Official Account dùng OpenAPI của Zalo.
+## Có thể làm gì?
 
-## Cài trực tiếp bằng Codex
+| Nhu cầu | Cách skill hỗ trợ |
+|---|---|
+| Nhắn cho khách đã đồng ý | Tìm đúng ID, xem trước nội dung và gửi theo giới hạn bạn chỉ định |
+| Gửi lời nhắn kèm ảnh | Gửi text trước, ảnh sau; lưu kết quả riêng để nhận diện phần chưa rõ |
+| Kết bạn sau nhắn | Khi bạn yêu cầu, chỉ xét người trong plan có text được API xác nhận trong ngày; kiểm tra bạn bè/lời mời hiện có và opt-out |
+| Gửi bản tin vào nhóm | Xác minh nhóm, quản lý từng phần của bản tin và chống tự gửi lại phần chưa rõ |
+| Theo dõi phản hồi | Bộ nhận riêng thu thập tin 1:1 trong phạm vi được phép và ghi yêu cầu ngừng nhận rõ ràng |
+| Xem kết quả | Tách lượt thử, API xác nhận, receipt, phản hồi và chuyển đổi có bằng chứng |
+| Kiểm tra sự cố | `doctor` đọc trạng thái cục bộ; `diagnostics` tạo JSON hỗ trợ đã che dữ liệu; `reconcile` đối chiếu bằng chứng text đã lưu |
 
-Dán câu này vào Codex:
+Text và ảnh là các thao tác riêng, có thể chỉ một phần thành công. Yêu cầu kết bạn được gửi không đồng nghĩa người nhận đã chấp nhận. Tra số điện thoại có thể thất bại do quyền riêng tư hoặc số không có tài khoản Zalo.
 
-> Cài skill SlimAI Zalo Agent từ https://github.com/slimsoftvietnam/slimai-zalo-agent/tree/v0.1.3/skills/slimai-zalo-agent, kiểm tra môi trường, cài CLI và hướng dẫn tôi dùng.
+## Giao việc bằng tiếng Việt
 
-Codex sẽ tải skill trực tiếp từ GitHub, kiểm tra Windows/macOS, Node.js, npm và kho khóa rồi cài CLI. Bạn chỉ cần duyệt thay đổi hệ thống được đề xuất; không cần tải ZIP hoặc mở terminal. Sau khi cài skill, hãy bắt đầu lượt trò chuyện mới để Codex nhận skill.
+> Tìm nhóm “Nhóm nội bộ”, xác minh đúng nhóm rồi chuẩn bị xem trước bản tin này.
 
-Yêu cầu Node.js 20 trở lên và kho khóa hệ điều hành đang mở.
+> Khách trong danh sách này đã đồng ý nhận thông tin. Chuẩn bị lời nhắn và ảnh cho 10 người, trước mắt chỉ xem trước.
 
-Nếu tự cài, dùng bản phát hành có gắn tag:
+> Gửi đúng một người đã chọn. Nếu text có mã tin, thực hiện thêm bước kết bạn theo quy trình; báo riêng kết quả text, ảnh và lời mời.
 
-```bash
-npm install -g git+https://github.com/slimsoftvietnam/slimai-zalo-agent.git#v0.1.3
-slimai-zalo doctor
-slimai-zalo login
+> Kiểm tra phản hồi trong phạm vi khách đã được phép theo dõi. Soạn bản nháp trả lời, chưa tự gửi.
+
+> Tạo lịch kiểm tra lúc 9h và 14h giờ Việt Nam; kiểm tra tác vụ thật trong ứng dụng và báo bước còn thiếu.
+
+Cập nhật skill không tự bật listener, lịch gửi hay chế độ tự trả lời. Muốn dùng các chức năng này, hãy chỉ định rõ phạm vi và lịch; máy phải bật và có mạng. Chỉ một listener cho mỗi tài khoản.
+
+## Dữ liệu và giới hạn
+
+- Tài khoản cá nhân kết nối qua SDK Zalo **không chính thức**; công cụ không được giới thiệu là sản phẩm được Zalo chứng nhận và không bảo đảm tránh hạn chế tài khoản.
+- Chỉ gửi trong phạm vi đã được cho phép. Tham gia nhóm hoặc xem được danh sách thành viên không tự tạo sự đồng ý nhận quảng cáo riêng.
+- Mã tin chứng minh API nhận yêu cầu, chưa chứng minh khách nhận, đọc hoặc đăng ký. Thiếu mã, timeout hay kết quả một phần phải đối chiếu; không tự thử lại.
+- Dữ liệu riêng mặc định ở `%LOCALAPPDATA%\SlimAI\ZaloAgent`, ngoài skill và ZIP. Runtime Windows 1.3 bảo vệ phiên bằng DPAPI CurrentUser; client ngoài cần được kiểm tra riêng, không mặc định có cùng cơ chế.
+- Giữ nhật ký, opt-out và hold khi nâng cấp. Không dùng kho mới trống, sửa nội dung hoặc thay revision để gửi lại lượt chưa rõ. Lịch cần scheduler thật của môi trường, không chỉ một tệp cấu hình.
+
+## Tài liệu và mã nguồn
+
+- [Hướng dẫn sử dụng tiếng Việt](docs/huong-dan-su-dung.md) — từ cài đặt đến preview, gửi và xử lý lỗi.
+- [Nguồn skill hiện hành](skills/slimai-zalo-agent/SKILL.md), [bắt đầu nhanh](skills/slimai-zalo-agent/references/newstart.md) và [hướng dẫn trực quan HTML](skills/slimai-zalo-agent/references/huong-dan.html).
+- [Nâng cấp/dùng lại phiên](skills/slimai-zalo-agent/references/upgrade.md), [vận hành](skills/slimai-zalo-agent/references/operations.md) và [kinh nghiệm xử lý sự cố](skills/slimai-zalo-agent/references/reliability.md).
+- [Changelog](skills/slimai-zalo-agent/CHANGELOG.md), [bằng chứng kiểm thử](skills/slimai-zalo-agent/references/validation-report.md) và [nguồn gốc/giới hạn](skills/slimai-zalo-agent/references/provenance.md).
+- [Thông tin bộ phân phối](distributions/slimai-zalo-agent/README.md).
+
+Nguồn đóng gói chuẩn của bản 1.3.0 nằm ở `skills/slimai-zalo-agent`. `package.json`, `src/` và lệnh `slimai-zalo` tại thư mục gốc vẫn thuộc **CLI legacy 0.1.3**, không phải runtime của skill 1.3.0. Xem [tài liệu CLI 0.1.3](docs/legacy-cli-0.1.3.md) nếu đang bảo trì luồng cũ.
+
+## Kiểm thử từ mã nguồn
+
+Với Node 24 trên Windows, chạy tại gốc repository:
+
+```powershell
+node --test "skills/slimai-zalo-agent/scripts/*.test.mjs"
 ```
 
-`login` in địa chỉ trang QR cục bộ. Mở trang đó trên máy tính và quét bằng ứng dụng Zalo trên điện thoại. Trang QR tự đóng sau khi lệnh kết thúc; hãy xem kết quả của lệnh và chạy `slimai-zalo status` để kiểm tra phiên đã lưu. Nếu trang báo đã đóng, riêng thông báo đó không xác nhận đăng nhập thành công. Không gửi mã QR hoặc cookie cho người khác.
+Bộ kiểm thử tự chứa trong repository đạt **74/74**. Kết quả 103 kiểm thử trong biên bản phát hành gồm 74 kiểm thử công khai này và 29 kiểm thử adapter riêng; adapter và dữ liệu vận hành riêng không thuộc gói phân phối. Các kiểm thử dùng dữ liệu mẫu/API giả, không chứng minh mọi yêu cầu thực tế đều được server chấp nhận hoặc người nhận đã đọc.
 
-## Lệnh
-
-```text
-slimai-zalo doctor                         Kiểm tra môi trường và kho khóa
-slimai-zalo status                         Kiểm tra có phiên đã lưu
-slimai-zalo login                          Đăng nhập tài khoản cá nhân bằng QR
-slimai-zalo logout                         Xóa phiên cá nhân khỏi kho khóa
-slimai-zalo find <tên>                     Tìm bạn bè và nhóm theo tên
-slimai-zalo groups                         Liệt kê nhóm
-slimai-zalo read group <id> [số tin]       Đọc lịch sử nhóm gần đây
-slimai-zalo read user <id> [số giây]       Chờ và đọc tin mới từ một người
-slimai-zalo send user <id> <nội dung>      Gửi tin cá nhân
-slimai-zalo send group <id> <nội dung>     Gửi tin nhóm
-slimai-zalo oa setup                       Mở trang cục bộ để nhập khóa OA
-slimai-zalo oa status                      Kiểm tra cấu hình OA
-slimai-zalo oa profile                     Lấy hồ sơ OA
-slimai-zalo oa send <id> <nội dung>        Gửi tin chăm sóc OA
-slimai-zalo oa logout                      Xóa khóa OA
-```
-
-Thêm `--json` để nhận đầu ra JSON. Tin nhắn cá nhân chỉ đọc được khi mới đến trong lúc lệnh `read user` đang chạy; hiện chưa hỗ trợ đọc lại lịch sử cá nhân. Lịch sử nhóm tùy thuộc dữ liệu Zalo cung cấp. Token OA cần được cấp sẵn qua Zalo Developers và có thể hết hạn; khi đó chạy `oa setup` để nhập token mới. Chức năng OA phụ thuộc quyền của OA và giới hạn của Zalo.
-
-## User ID và Group ID là gì?
-
-ID là mã định danh mà Zalo dùng để chọn đúng người hoặc nhóm. **User ID** chỉ một tài khoản cá nhân; **Group ID** chỉ một nhóm. Chúng khác tên hiển thị và không phải số điện thoại. Tên có thể trùng hoặc đổi, còn các lệnh `read` và `send` cần ID để xác định hội thoại.
-
-Sau khi đăng nhập bằng QR, tìm một người đã có trong danh sách bạn bè hoặc một nhóm theo tên:
-
-```bash
-slimai-zalo find "Lan"
-slimai-zalo find "Marketing"
-```
-
-Kết quả có dạng `{"type":"user","id":"123...","name":"Lan"}` hoặc `{"type":"group","id":"456...","name":"Marketing"}`. Trường `type` cho biết dùng lệnh `user` hay `group`; sao chép chính xác giá trị `id`. Muốn xem toàn bộ nhóm và Group ID, dùng:
-
-```bash
-slimai-zalo groups
-```
-
-Sau khi đối chiếu tên và ID, có thể dùng như sau:
-
-```bash
-slimai-zalo read group 456... 10
-slimai-zalo send group 456... "Chiều nay họp lúc 3 giờ"
-slimai-zalo send user 123... "Xin chào Lan"
-```
-
-Các ID trên chỉ là ví dụ, không phải ID dùng được. Lệnh `find` chỉ tìm trong **bạn bè và nhóm của tài khoản đã đăng nhập**; không tìm mọi người dùng Zalo. Nếu có nhiều người hoặc nhóm trùng tên, kiểm tra lại trước khi gửi. Không tự đoán ID từ tên hay số điện thoại. Không công khai danh sách ID và tin nhắn vì đó là dữ liệu liên quan đến người khác.
-
-**OA User ID là mã riêng trong ngữ cảnh Official Account.** Lệnh `slimai-zalo oa send` cần ID người đã tương tác với OA, lấy từ sự kiện/webhook hoặc dữ liệu người dùng của OA mà bạn được phép truy cập. Không dùng User ID tìm bằng `slimai-zalo find` để thay thế OA User ID. CLI bản này chưa có lệnh liệt kê người dùng OA; nếu chưa có OA User ID, hãy lấy từ hệ thống OA trước khi gửi.
-
-## Bảo mật
-
-Thông tin phiên, proxy có mật khẩu (khi được hỗ trợ về sau), App Secret và token OA chỉ lưu trong Windows Credential Manager hoặc macOS Keychain dưới dịch vụ `vn.slimai.zalo-agent`. Không có cơ chế dự phòng lưu văn bản thuần. Trang QR chỉ mở trên `127.0.0.1`, không ghi ảnh QR ra đĩa. Lệnh `status` cho biết có thông tin được lưu, không cam kết phiên còn được Zalo chấp nhận; lệnh cần kết nối sẽ xác minh khi dùng.
-
-Không đưa bí mật vào đối số dòng lệnh, prompt chat hoặc log. Khi dùng OA, nhập trên trang cục bộ do CLI mở; trang tự đóng sau khi lưu hoặc sau 5 phút.
-
-Liên hệ: info@slimsoft.vn. Tìm hiểu thêm về SlimAI tại https://ai.slim.vn/.
+Hỗ trợ chính thức: [Zalo SlimAI](https://slim.vn/link/zalo). Gửi mô tả lỗi, phiên bản và bản diagnostics đã che dữ liệu; không gửi QR, cookie/token, toàn bộ log hoặc danh sách khách. Xem [giấy phép skill](skills/slimai-zalo-agent/LICENSE) và [thông báo thành phần nguồn mở](skills/slimai-zalo-agent/THIRD_PARTY_NOTICES.md).

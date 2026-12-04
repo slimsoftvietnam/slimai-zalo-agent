@@ -1,53 +1,44 @@
-# SlimAI Zalo Agent
+# Bộ phân phối SlimAI Zalo Agent 1.3.0
 
-Skill cho trợ lý AI cài đặt và vận hành Zalo qua CLI. Bộ cài dành cho Windows, tự chuẩn bị Node.js và thư viện, hướng dẫn đăng nhập QR, gửi text và ảnh, ghi nhật ký từng phần và theo dõi khách phản hồi.
+## Tải và cài trên Windows
 
-## Bắt đầu
+- [ZIP 1.3.0](downloads/slimai-zalo-agent-1.3.0.zip).
+- [SHA-256 của ZIP](downloads/slimai-zalo-agent-1.3.0.zip.sha256).
+- [Hướng dẫn sử dụng tiếng Việt](../../docs/huong-dan-su-dung.md).
 
-1. Tải [gói ZIP 1.0.0](downloads/slimai-zalo-agent-1.0.0.zip), giải nén và chạy `INSTALL.cmd` trong thư mục `slimai-zalo-agent`.
-2. Mở chat mới trong Codex. Nếu skill chưa xuất hiện, khởi động lại ứng dụng.
-3. Nhập `Dùng $slimai-zalo-agent giúp tôi bắt đầu.`
-4. Làm theo hướng dẫn để quét QR bằng Zalo trên điện thoại.
+Giải nén ZIP vào thư mục riêng, mở `slimai-zalo-agent` và chạy **INSTALL.cmd**. Bộ cài kiểm manifest, tự chuẩn bị Node 24 và thư viện theo lockfile, cài skill và tạo 5 shortcut SlimAI. Giữ nguyên mọi tệp trong gói, kể cả `checksums.sha256`; checksum sai hoặc tệp ngoài manifest khiến bộ cài dừng. Không lưu dữ liệu vận hành vào thư mục skill.
 
-Không cần cài Zalo PC, Git hoặc Python. Cần Internet để tải runtime và đăng nhập.
+Mở chat mới trong Codex và nhập:
 
-```mermaid
-flowchart LR
-    A[Cài skill] --> B[Quét QR]
-    B --> C[Xem trước người nhận và nội dung]
-    C --> D[Gửi thử một người]
-    D --> E[Kiểm tra kết quả]
-    E --> F[Theo dõi phản hồi]
-```
+> Dùng $slimai-zalo-agent, kiểm tra sẵn sàng và hướng dẫn tôi bắt đầu.
 
-## Tài liệu
+User tự quét QR bằng Zalo điện thoại khi cần đăng nhập; phiên hợp lệ đã chọn được dùng lại. Không cần Zalo PC, Git hoặc Python. Bản hiện hành được kiểm thử với Codex trên Windows x64, chưa xác minh tích hợp ChatGPT web/Claude và không kèm MCP server/kết nối một chạm.
 
-- [Hướng dẫn trực quan tiếng Việt](references/huong-dan.html) — tải về và mở bằng trình duyệt.
-- [Lệnh và tệp kế hoạch](references/operations.md).
-- [Nhận phản hồi và kiểm tra theo lịch](references/monitoring.md).
-- [Nguồn gốc và giới hạn](references/provenance.md).
-- [Biên bản kiểm tra](references/validation-report.md).
+## Mã nguồn và tài liệu chuẩn
 
-## Vận hành
+Nguồn hiện hành nằm ở **[skills/slimai-zalo-agent](../../skills/slimai-zalo-agent/SKILL.md)**. ZIP được tạo từ cây skill này, không dùng CLI legacy tại thư mục gốc.
 
-Mặc định runner chỉ xem trước. Gửi thật cần kế hoạch người nhận, nội dung đã được phép và giới hạn số người trong lần chạy. Text được gửi trước ảnh; nếu lỗi hoặc thiếu mã tin, đợt gửi dừng để đối chiếu. Nhật ký ngăn tự thử lại các yêu cầu đã gửi hoặc chưa rõ kết quả.
+- [Bắt đầu nhanh và shortcut](../../skills/slimai-zalo-agent/references/newstart.md).
+- [Hướng dẫn trực quan HTML](../../skills/slimai-zalo-agent/references/huong-dan.html) — mở sau khi tải/giải nén.
+- [Vận hành và schema plan](../../skills/slimai-zalo-agent/references/operations.md).
+- [Kết bạn, bản tin nhiều phần và đối chiếu](../../skills/slimai-zalo-agent/references/advanced.md).
+- [Theo dõi phản hồi](../../skills/slimai-zalo-agent/references/monitoring.md).
+- [Nâng cấp/dùng lại phiên](../../skills/slimai-zalo-agent/references/upgrade.md).
+- [Changelog](../../skills/slimai-zalo-agent/CHANGELOG.md), [bằng chứng kiểm thử](../../skills/slimai-zalo-agent/references/validation-report.md), [nguồn gốc và giới hạn](../../skills/slimai-zalo-agent/references/provenance.md).
+- [MIT](../../skills/slimai-zalo-agent/LICENSE) và [thông báo thành phần nguồn mở](../../skills/slimai-zalo-agent/THIRD_PARTY_NOTICES.md).
 
-Khách yêu cầu ngừng nhận được đưa vào danh sách loại trừ. Listener chỉ nhận tin từ danh sách theo dõi được chọn. Trợ lý soạn câu trả lời để người dùng duyệt khi chưa được giao quyền tự trả lời.
+Các tệp 1.0.0 còn lưu ở thư mục phân phối này là bản lịch sử, không phải nguồn chuẩn 1.3.0. `package.json`/`src/` tại gốc repo thuộc CLI 0.1.3 riêng; cài skill mới không tự nâng CLI cũ hoặc chuyển dữ liệu. Xem [tài liệu legacy](../../docs/legacy-cli-0.1.3.md).
 
-Máy phải bật và có mạng để nhận tin. Lịch AI kiểm tra cần được tạo bằng scheduler thật của môi trường.
+## Vận hành có kiểm soát
 
-## Kiểm thử
+Mặc định chỉ xem trước. Gửi thật cần phạm vi/người nhận/nội dung được phép và giới hạn lần chạy. Text gửi trước ảnh, mỗi phần có kết quả riêng. Kết bạn sau gửi cần được yêu cầu và chỉ xét người có text được API xác nhận trong ngày. Không tự gửi lại lượt thiếu mã, timeout hoặc chưa rõ kết quả.
 
-```powershell
-node --test scripts/campaign.test.mjs scripts/monitor.test.mjs scripts/qr.test.mjs
-```
+Listener, lịch và tự trả lời không tự bật sau cài. Muốn theo dõi cần chỉ định phạm vi, dùng một listener/tài khoản và giữ máy bật/có mạng; lịch cần Automation thực tế trong môi trường.
 
-8 test đạt trên Windows x64. Lockfile production đã được kiểm tra bằng npm audit ngày 20/11/2026 và không còn cảnh báo đã biết tại thời điểm đó. Chưa đăng nhập hoặc gửi tin thật từ bản skill mới trong quá trình kiểm thử.
+SDK Zalo cá nhân là **không chính thức**, không có bảo đảm chống hạn chế tài khoản. Người vào nhóm không tự đồng ý nhận quảng cáo riêng. Mã tin API không chứng minh khách nhận, đọc hoặc đăng ký.
 
-Runtime sử dụng SDK Zalo không chính thức; không có cam kết tránh hạn chế tài khoản. Tham gia nhóm không tự động là đồng ý nhận quảng cáo riêng. Chỉ gửi trong phạm vi được người dùng và người nhận cho phép.
+## Dữ liệu và hỗ trợ SlimAI
 
-## Giấy phép
+Dữ liệu riêng mặc định ở `%LOCALAPPDATA%\SlimAI\ZaloAgent`, ngoài gói phân phối. Runtime Windows 1.3 dùng DPAPI CurrentUser; client ngoài cần kiểm tra riêng. Không đưa cookie/token, danh sách khách, ảnh chiến dịch, lịch cá nhân hoặc nhật ký thật vào repository/ZIP.
 
-Skill và phần đóng gói do **SlimAI** duy trì, theo [MIT](LICENSE). Nguồn gốc CLI và thông báo bản quyền của các thành phần nguồn mở được giữ trong [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-Gói phân phối không chứa cookie đăng nhập, danh sách khách, ảnh chiến dịch hoặc lịch cá nhân. Dữ liệu vận hành được lưu riêng trong `%LOCALAPPDATA%\SlimAI\ZaloAgent`.
+Khi cần hỗ trợ, dùng `scripts/run.ps1 diagnostics --out <tep-moi.json>` từ thư mục skill để tạo bản chẩn đoán đã che dữ liệu, rồi nhắn [Zalo SlimAI](https://slim.vn/link/zalo). Không gửi QR hoặc cả thư mục trạng thái.
