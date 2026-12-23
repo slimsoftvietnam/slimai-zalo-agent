@@ -1,17 +1,27 @@
-# SlimAI Zalo Agent 1.4.0
+# SlimAI Zalo Agent 1.5.0
 
 Điều khiển Zalo cá nhân bằng trợ lý AI: chuẩn bị lời nhắn và ảnh, gửi trong phạm vi đã được phép, kết bạn theo yêu cầu và theo dõi phản hồi có bằng chứng.
 
-**Bản hiện hành đã được kiểm thử với Codex trên Windows x64.** Tích hợp ChatGPT web hoặc Claude chưa được xác minh; gói này không kèm MCP server hay kết nối một chạm với các ứng dụng đó. Bộ cài Windows không yêu cầu Zalo PC, Git hoặc Python.
+Bản 1.5 hỗ trợ Windows và macOS. Windows dùng DPAPI, macOS dùng Keychain để bảo vệ phiên. Tích hợp ChatGPT web hoặc Claude chưa được xác minh; gói này không kèm MCP server hay kết nối một chạm với các ứng dụng đó. Bộ cài Windows không yêu cầu Zalo PC, Git hoặc Python.
 
-## Cài nhanh bằng ZIP
+## Cài trên macOS
 
-1. Tải [slimai-zalo-agent-1.4.0.zip](distributions/slimai-zalo-agent/downloads/slimai-zalo-agent-1.4.0.zip) và giải nén vào một thư mục riêng.
+Cài Node.js 24+ và Xcode Command Line Tools (`xcode-select --install` nếu chưa có). Tải [ZIP 1.5.0](distributions/slimai-zalo-agent/downloads/slimai-zalo-agent-1.5.0.zip), giải nén rồi chạy trong thư mục skill.
+
+```bash
+bash install-macos.sh
+```
+
+Bộ cài xác minh checksum, cài runtime theo lockfile và hướng dẫn qua Codex. Khi cần đăng nhập, chạy `scripts/zalo.sh --json login --qr-url` trong thư mục skill và quét QR bằng điện thoại. Kiểm tra bằng `scripts/zalo.sh --json status`. Dữ liệu mặc định ở `~/Library/Application Support/SlimAI/ZaloAgent`. Linux chưa được hỗ trợ.
+
+## Cài nhanh trên Windows
+
+1. Tải [slimai-zalo-agent-1.5.0.zip](distributions/slimai-zalo-agent/downloads/slimai-zalo-agent-1.5.0.zip) và giải nén vào một thư mục riêng.
 2. Mở thư mục `slimai-zalo-agent` vừa giải nén, chạy **INSTALL.cmd**. Bộ cài kiểm tra manifest, tự chuẩn bị Node 24 và thư viện theo lockfile, tạo 5 shortcut SlimAI rồi hướng dẫn bước tiếp theo.
 3. Nếu chưa có phiên hợp lệ, dùng Zalo trên điện thoại quét QR và xác nhận. Nếu đã chọn client CLI có phiên hợp lệ, dùng lại cấu hình đó; không sao chép cookie/token.
 4. Mở chat mới trong Codex và nhập: **“Dùng $slimai-zalo-agent, kiểm tra sẵn sàng và hướng dẫn tôi bắt đầu.”**
 
-Giữ nguyên các tệp trong gói, kể cả `checksums.sha256`. Bộ cài dừng nếu checksum sai hoặc có tệp ngoài manifest. Dữ liệu vận hành phải nằm ngoài thư mục skill. Có thể đối chiếu thêm [SHA-256 của ZIP](distributions/slimai-zalo-agent/downloads/slimai-zalo-agent-1.4.0.zip.sha256).
+Giữ nguyên các tệp trong gói, kể cả `checksums.sha256`. Bộ cài dừng nếu checksum sai hoặc có tệp ngoài manifest. Dữ liệu vận hành phải nằm ngoài thư mục skill. Có thể đối chiếu thêm [SHA-256 của ZIP](distributions/slimai-zalo-agent/downloads/slimai-zalo-agent-1.5.0.zip.sha256).
 
 ## Có thể làm gì?
 

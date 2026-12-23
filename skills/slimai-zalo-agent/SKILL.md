@@ -4,8 +4,16 @@ description: Cài đặt và vận hành Zalo qua CLI cho SlimAI, đăng nhập 
 license: MIT
 metadata:
   author: SlimAI
-  version: "1.4.0"
+  version: "1.5.0"
 ---
+
+## Chạy trên macOS
+
+Trên Darwin, dùng đường dẫn tuyệt đối tới các script shell trong skill. Chạy `scripts/onboarding-macos.sh` khi bắt đầu. Nếu chưa cài runtime, script gọi `scripts/setup-macos.sh`. Cần Node.js 24+, npm và Xcode Command Line Tools (clang). Nếu thiếu, hướng dẫn cài thành phần tương ứng rồi chạy lại. Bộ cài dùng macOS Keychain để bảo vệ khóa mã hóa phiên.
+
+Dùng `scripts/zalo.sh --json status` để xác minh phiên thật. Nếu chưa có phiên, chạy `scripts/zalo.sh --json login --qr-url`, giữ tiến trình khi chờ, kiểm tra HTTP của URL qr_ready rồi hiển thị QR và link cho người dùng quét. Khi đăng nhập thành công, xác minh lại status. Không in cookie hoặc khóa. Dùng `scripts/run.sh` thay cho run.ps1 và `scripts/zalo.sh` thay cho zalo.ps1 trong các quy trình bên dưới. Mặc định dữ liệu nằm tại ~/Library/Application Support/SlimAI/ZaloAgent. Không tạo kho trạng thái mới để gửi lại lượt cũ.
+
+Cài skill từ ZIP bằng `./install-macos.sh` sau khi giải nén. Nếu Gatekeeper hoặc quyền thực thi chặn script, có thể chạy `bash install-macos.sh` từ thư mục đã giải nén. Trên macOS không có shortcut Windows, dùng script shell hoặc Codex.
 
 # SlimAI Zalo Agent
 
@@ -17,7 +25,7 @@ Ngay sau khi cài hoặc khi user nói “bắt đầu”, chạy `scripts/onboa
 
 Có 5 shortcut trong thư mục Desktop **SlimAI Zalo Agent**: Bắt đầu, Kiểm tra, Đăng nhập, Hướng dẫn, Hỗ trợ Zalo. `START.cmd` mở trợ lý hướng dẫn. Vướng mắc → mời user nhắn **SlimAI** tại **https://slim.vn/link/zalo**; không tự nhắn hỗ trợ thay user và không gửi QR/cookie/token/dữ liệu khách. Xem [bắt đầu nhanh](references/newstart.md).
 
-Bộ cài tự động dành cho Windows PowerShell 5.1 hoặc PowerShell 7, cần Internet và Zalo trên điện thoại. Không cần Zalo PC, Git hoặc Python. Chưa kiểm thử bộ cài trên macOS/Linux.
+Bộ cài tự động dành cho Windows PowerShell 5.1 hoặc PowerShell 7, cần Internet và Zalo trên điện thoại. Không cần Zalo PC, Git hoặc Python. macOS dùng bộ cài shell riêng. Linux chưa được hỗ trợ.
 
 ## Chủ động xử lý sự cố
 

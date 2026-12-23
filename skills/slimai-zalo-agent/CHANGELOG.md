@@ -1,3 +1,10 @@
+# 1.5.0
+
+- Thêm bộ cài và các lệnh shell cho macOS.
+- Bảo vệ phiên macOS bằng AES-256-GCM với khóa trong Keychain.
+- Giữ luồng Windows DPAPI và PowerShell.
+- Kiểm thử cài runtime macOS trong thư mục riêng và kiểm tra mã hóa Keychain.
+
 # Changelog
 
 ## 1.4.0

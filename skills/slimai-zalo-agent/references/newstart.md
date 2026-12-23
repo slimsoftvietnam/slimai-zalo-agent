@@ -1,3 +1,7 @@
+## macOS
+
+Cần Node.js 24+, npm và Xcode Command Line Tools. Giải nén ZIP rồi chạy `bash install-macos.sh`. Sau đó mở Codex và yêu cầu dùng $slimai-zalo-agent. Có thể chạy `scripts/zalo.sh --json status` và `scripts/zalo.sh --json login --qr-url` khi cần đăng nhập. Giữ tiến trình trong lúc quét QR. Dữ liệu ở `~/Library/Application Support/SlimAI/ZaloAgent`.
+
 # Bắt đầu với SlimAI Zalo Agent
 
 1. Giải nén gói, chạy **INSTALL.cmd**. SlimAI tự kiểm tra checksum, chuẩn bị Node 24, dependency và SQLite có sẵn trong Node, cài skill có sao lưu và tạo shortcut. Không cần tự cài Python/Git/Zalo PC.

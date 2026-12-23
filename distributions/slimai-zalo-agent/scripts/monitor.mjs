@@ -2,6 +2,11 @@ import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readFileSyn
 import { pathToFileURL } from "node:url";
 import { resolve, join } from "node:path";
 import { dataRoot, loginClient } from "./runtime.mjs";
+import { durableRecord } from "./journal.mjs";
+import { attachRecovery } from "./listener-recovery.mjs";
+import { StateStore } from "./store.mjs";
+import { applyOptOutSources, ingestIncomingOptOut, incomingContent, refreshRecipientScope } from "./contact-policy.mjs";
+import { normalizeOutbound, normalizeReceipt } from "./outbound-evidence.mjs";
 
 const base = pathToFileURL(join(dataRoot, "/"));
 const folder = new URL("./zalo-replies/", base);
@@ -10,6 +15,7 @@ const healthUrl = new URL("health.json", folder);
 const lockUrl = new URL("listener.lock", base);
 const cursorUrl = new URL("reported.json", folder);
 const campaignPath = process.argv[3] ? resolve(process.argv[3]) : null;
+const evidenceUrl = new URL("outbound-evidence.jsonl", folder);
 
 function readJson(url, fallback) {
     try { return JSON.parse(readFileSync(url, "utf8").replace(/^\uFEFF/, "")); }
@@ -31,13 +37,13 @@ export function normalizeReply(message, recipients) {
     if (message?.isSelf || message?.type !== 0 || !recipients.has(String(message.threadId))) return null;
     const data = message.data;
     if (!data?.msgId) return null;
-    const text = typeof data.content === "string" ? data.content : data.content?.title || "";
+    const content = incomingContent(data);
     return {
         key: `${message.threadId}:${data.msgId}`,
         threadId: String(message.threadId),
         msgId: String(data.msgId),
         name: String(data.dName || "Khách hàng"),
-        text: String(text).slice(0, 10000),
+        ...content,
         type: String(data.msgType || (typeof data.content === "string" ? "text" : "attachment")),
         sentAt: data.ts ?? null,
         quote: data.quote ? {
@@ -45,6 +51,20 @@ export function normalizeReply(message, recipients) {
             text: String(data.quote.msg || "").slice(0, 2000)
         } : null,
         receivedAt: new Date().toISOString()
+    };
+}
+
+export function createMonitorHandlers({ scopeFor, senderId, onReply, onEvidence }) {
+    const evidence = row => { if (row) onEvidence({ ...row, senderId }); };
+    return {
+        message: message => {
+            const scope = scopeFor(message?.threadId);
+            evidence(normalizeOutbound(message, scope, senderId, 'live'));
+            const reply = normalizeReply(message, scope);
+            if (reply) onReply(reply);
+        },
+        delivered: events => { for (const event of events || []) evidence(normalizeReceipt(event, 'delivered', scopeFor(event?.threadId), senderId)); },
+        seen: events => { for (const event of events || []) evidence(normalizeReceipt(event, 'seen', scopeFor(event?.threadId), senderId)); }
     };
 }
 
@@ -72,18 +92,22 @@ async function listen() {
     let api;
     let timer;
     let finishing = false;
+    let recovery;
     let recipients;
+    let store;
     let health = { pid: process.pid, status: "starting", startedAt: new Date().toISOString() };
     const update = changes => {
-        health = { ...health, ...changes, updatedAt: new Date().toISOString() };
+        health = { ...health, ...changes, updatedAt: new Date().toISOString(), heartbeatAt: new Date().toISOString() };
         writeJson(healthUrl, health);
     };
     const finish = (status, reason) => {
         if (finishing) return;
         finishing = true;
+        recovery?.dispose();
         clearInterval(timer);
         update({ status, reason });
         try { api?.listener.stop(); } catch {}
+        try { store?.close(); } catch {}
         closeSync(lock);
         unlinkSync(lockUrl);
         process.exit(status === "stopped" ? 0 : 1);
@@ -94,30 +118,42 @@ async function listen() {
     process.once("unhandledRejection", error => finish("needs_attention", String(error?.message || error).replace(/\+?\d{8,}/g, "[ẩn]")));
     try {
         recipients = loadRecipients();
+        const expectedSenderId = recipients.senderId;
+        const scopeFor = threadId => { recipients = refreshRecipientScope(recipients, threadId, loadRecipients, expectedSenderId); return recipients.contacted; };
+        store = new StateStore(dataRoot);
+        applyOptOutSources({ root: dataRoot, store, senderId: expectedSenderId });
         const old = readQueue();
         const seen = new Set(old.map(row => row.key));
+        const evidenceSeen = new Set(existsSync(evidenceUrl) ? readFileSync(evidenceUrl, 'utf8').split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line).key) : []);
+        const storeEvidence = row => {
+            if (evidenceSeen.has(row.key)) return;
+            durableRecord(evidenceUrl, { ...row, senderId: expectedSenderId });
+            evidenceSeen.add(row.key);
+        };
         let sequence = old.at(-1)?.sequence || 0;
         process.env.ZALO_JSON_MODE = "1";
         const client = await loginClient();
         api = client.api;
         if (client.ownId !== recipients.senderId) throw Error("Tài khoản nhận phản hồi không khớp chiến dịch");
-        api.listener.on("message", message => {
-            const reply = normalizeReply(message, recipients.contacted);
-            if (!reply || seen.has(reply.key)) return;
-            appendFileSync(queueUrl, JSON.stringify({ sequence: ++sequence, ...reply }) + "\n");
+        const storeReply = reply => {
+            if (seen.has(reply.key)) return;
+            ingestIncomingOptOut(reply, { store, senderId: expectedSenderId });
+            durableRecord(queueUrl, { sequence: ++sequence, senderId: expectedSenderId, ...reply });
             seen.add(reply.key);
             update({ lastMessageAt: reply.receivedAt, received: sequence });
-        });
-        api.listener.on("connected", () => update({ status: "connected", connectedAt: new Date().toISOString(), reason: null }));
-        api.listener.on("disconnected", code => update({ status: "reconnecting", closeCode: code }));
+        };
+        const handlers = createMonitorHandlers({ scopeFor, senderId: expectedSenderId, onReply: storeReply, onEvidence: storeEvidence });
+        api.listener.on("message", handlers.message);
+        api.listener.on("delivered_messages", handlers.delivered);
+        api.listener.on("seen_messages", handlers.seen);
+        recovery = attachRecovery(api.listener, { update, finish });
         api.listener.on("error", () => update({ lastErrorAt: new Date().toISOString() }));
-        api.listener.on("closed", code => finish("needs_attention", `Kết nối nhận tin đã đóng, mã ${code}`));
-        update({ watchedContacts: recipients.contacted.size, received: sequence });
+        update({ watchedContacts: recipients.contacted.size, received: sequence, evidenceCollection: true });
         timer = setInterval(() => {
-            recipients = loadRecipients();
+            recipients = refreshRecipientScope(recipients, null, loadRecipients, expectedSenderId);
             update({ watchedContacts: recipients.contacted.size });
         }, 30000);
-        api.listener.start({ retryOnClose: true });
+        recovery.start();
     } catch (error) {
         finish("needs_attention", String(error.message).replace(/\+?\d{8,}/g, "[ẩn]"));
     }

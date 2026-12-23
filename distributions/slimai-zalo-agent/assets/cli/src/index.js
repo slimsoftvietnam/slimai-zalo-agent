@@ -8,7 +8,7 @@ import { registerConvCommands } from './commands/conv.js';
 import { registerAccountCommands } from './commands/account.js';
 import { autoLogin } from './core/zalo-client.js';
 const program = new Command();
-program.name('slimai-zalo').description('SlimAI Zalo Agent').version('1.0.0').option('--json', 'Machine-readable JSON');
+program.name('slimai-zalo').description('SlimAI Zalo Agent').version('1.4.0').option('--json', 'Machine-readable JSON');
 program.hook('preAction', async () => {
   if (program.opts().json) process.env.ZALO_JSON_MODE = '1';
   const command = program.args[0];

@@ -1,8 +1,8 @@
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, existsSync, readFileSync, openSync, writeFileSync, fsyncSync, closeSync, renameSync, unlinkSync, chmodSync, lstatSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { randomUUID } from 'node:crypto';
-const format='slimai-dpapi-v1';
+import { randomUUID, randomBytes, createCipheriv, createDecipheriv } from 'node:crypto';
+const format=process.platform==='darwin'?'slimai-macos-keychain-aes256gcm-v1':'slimai-dpapi-v1';
 // Only static code is on the command line; secret bytes use private stdin/stdout pipes.
 const ps=`$ErrorActionPreference='Stop';try { Add-Type -AssemblyName System.Security; $r=[Console]::In.ReadToEnd()|ConvertFrom-Json; $b=[Convert]::FromBase64String($r.data); $e=[Convert]::FromBase64String($r.entropy); if($r.operation -eq 'protect'){$v=[Security.Cryptography.ProtectedData]::Protect($b,$e,[Security.Cryptography.DataProtectionScope]::CurrentUser)}elseif($r.operation -eq 'unprotect'){$v=[Security.Cryptography.ProtectedData]::Unprotect($b,$e,[Security.Cryptography.DataProtectionScope]::CurrentUser)}else{throw 'operation'}; [Console]::Out.Write([Convert]::ToBase64String($v)); exit 0 }catch { [Console]::Error.Write('DPAPI_OPERATION_FAILED'); exit 1 }`;
 function windowsOperation(operation,bytes,purpose){
@@ -14,8 +14,29 @@ function windowsOperation(operation,bytes,purpose){
   if(r.error||r.status!==0||!output||!/^[A-Za-z0-9+/]+={0,2}$/.test(output))throw Error('Không mở được kho phiên Windows của người dùng hiện tại. Kiểm tra doctor; không tự đăng nhập lại hoặc ghi đè phiên.');
   return Buffer.from(output,'base64');
 }
-export const protectWindows=(bytes,purpose)=>windowsOperation('protect',bytes,purpose);
-export const unprotectWindows=(bytes,purpose)=>windowsOperation('unprotect',bytes,purpose);
+function macKey(create){
+  const helper=process.env.SLIMAI_ZALO_KEYCHAIN_HELPER;
+  if(!helper)throw Error('Thiếu helper Keychain. Chạy setup-macos.sh.');
+  const r=spawnSync(helper,create?['create']:[],{timeout:60000,maxBuffer:4096});
+  if(r.status!==0||r.stdout?.length!==32)throw Error('Không truy cập được macOS Keychain.');
+  return r.stdout;
+}
+function macProtect(bytes,purpose){
+  const key=macKey(true),iv=randomBytes(12);
+  try{const c=createCipheriv('aes-256-gcm',key,iv);c.setAAD(Buffer.from(purpose));
+    const encrypted=Buffer.concat([c.update(bytes),c.final()]);
+    return Buffer.concat([iv,c.getAuthTag(),encrypted]);
+  }finally{key.fill(0);}
+}
+function macUnprotect(bytes,purpose){
+  const key=macKey(false);
+  try{if(bytes.length<28)throw Error('Tệp phiên không hợp lệ.');
+    const c=createDecipheriv('aes-256-gcm',key,bytes.subarray(0,12));c.setAAD(Buffer.from(purpose));
+    c.setAuthTag(bytes.subarray(12,28));return Buffer.concat([c.update(bytes.subarray(28)),c.final()]);
+  }finally{key.fill(0);}
+}
+export const protectWindows=(bytes,purpose)=>process.platform==='darwin'?macProtect(bytes,purpose):windowsOperation('protect',bytes,purpose);
+export const unprotectWindows=(bytes,purpose)=>process.platform==='darwin'?macUnprotect(bytes,purpose):windowsOperation('unprotect',bytes,purpose);
 export function createCredentialStore(directory,{protect=protectWindows,unprotect=unprotectWindows,setPermissions=chmodSync}={}){
   const root=resolve(directory);
   const fileFor=ownId=>{if(!/^\d+$/.test(String(ownId)))throw Error('Định danh tài khoản không hợp lệ.');return join(root,`cred_${ownId}.json`);};

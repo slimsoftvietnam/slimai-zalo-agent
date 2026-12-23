@@ -1,9 +1,13 @@
-# Bộ phân phối SlimAI Zalo Agent 1.4.0
+# Bộ phân phối SlimAI Zalo Agent 1.5.0
+
+## Cài trên macOS
+
+Tải ZIP 1.5.0 bên dưới, giải nén và chạy `bash install-macos.sh` trong thư mục skill. Cần Node.js 24+, npm và Xcode Command Line Tools. Phiên được bảo vệ bằng macOS Keychain. Xem [README](../../README.md) để biết cách đăng nhập và vận hành.
 
 ## Tải và cài trên Windows
 
-- [ZIP 1.4.0](downloads/slimai-zalo-agent-1.4.0.zip).
-- [SHA-256 của ZIP](downloads/slimai-zalo-agent-1.4.0.zip.sha256).
+- [ZIP 1.5.0](downloads/slimai-zalo-agent-1.5.0.zip).
+- [SHA-256 của ZIP](downloads/slimai-zalo-agent-1.5.0.zip.sha256).
 - [Hướng dẫn sử dụng tiếng Việt](../../docs/huong-dan-su-dung.md).
 
 Giải nén ZIP vào thư mục riêng, mở `slimai-zalo-agent` và chạy **INSTALL.cmd**. Bộ cài kiểm manifest, tự chuẩn bị Node 24 và thư viện theo lockfile, cài skill và tạo 5 shortcut SlimAI. Giữ nguyên mọi tệp trong gói, kể cả `checksums.sha256`; checksum sai hoặc tệp ngoài manifest khiến bộ cài dừng. Không lưu dữ liệu vận hành vào thư mục skill.
@@ -12,7 +16,7 @@ Mở chat mới trong Codex và nhập:
 
 > Dùng $slimai-zalo-agent, kiểm tra sẵn sàng và hướng dẫn tôi bắt đầu.
 
-User tự quét QR bằng Zalo điện thoại khi cần đăng nhập; phiên hợp lệ đã chọn được dùng lại. Không cần Zalo PC, Git hoặc Python. Bản hiện hành được kiểm thử với Codex trên Windows x64, chưa xác minh tích hợp ChatGPT web/Claude và không kèm MCP server/kết nối một chạm.
+User tự quét QR bằng Zalo điện thoại khi cần đăng nhập; phiên hợp lệ đã chọn được dùng lại. Không cần Zalo PC, Git hoặc Python. Bản hiện hành hỗ trợ Windows và macOS, chưa xác minh tích hợp ChatGPT web/Claude và không kèm MCP server/kết nối một chạm.
 
 ## Mã nguồn và tài liệu chuẩn
 
@@ -27,7 +31,7 @@ Nguồn hiện hành nằm ở **[skills/slimai-zalo-agent](../../skills/slimai-
 - [Changelog](../../skills/slimai-zalo-agent/CHANGELOG.md), [bằng chứng kiểm thử](../../skills/slimai-zalo-agent/references/validation-report.md), [nguồn gốc và giới hạn](../../skills/slimai-zalo-agent/references/provenance.md).
 - [MIT](../../skills/slimai-zalo-agent/LICENSE) và [thông báo thành phần nguồn mở](../../skills/slimai-zalo-agent/THIRD_PARTY_NOTICES.md).
 
-Các tệp 1.0.0 còn lưu ở thư mục phân phối này là bản lịch sử, không phải nguồn chuẩn 1.4.0. `package.json`/`src/` tại gốc repo thuộc CLI 0.1.3 riêng; cài skill mới không tự nâng CLI cũ hoặc chuyển dữ liệu. Xem [tài liệu legacy](../../docs/legacy-cli-0.1.3.md).
+Các tệp 1.0.0 còn lưu ở thư mục phân phối này là bản lịch sử, không phải nguồn chuẩn 1.5.0. `package.json`/`src/` tại gốc repo thuộc CLI 0.1.3 riêng; cài skill mới không tự nâng CLI cũ hoặc chuyển dữ liệu. Xem [tài liệu legacy](../../docs/legacy-cli-0.1.3.md).
 
 ## Vận hành có kiểm soát
 

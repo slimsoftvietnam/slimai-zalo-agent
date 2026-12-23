@@ -25,6 +25,7 @@ export function registerLoginCommands(program) {
         .description("Login to Zalo via QR code scan or from exported credentials")
         .option("-p, --proxy <url>", "Proxy URL (http/https/socks5://[user:pass@]host:port)")
         .option("-n, --name <label>", "Friendly name for this account", "")
+        .option("--expected-sender <id>", "Only save a session matching the selected sender")
         .option("--qr-url", "Start local HTTP server to view QR in browser (for VPS/headless)")
         .option("-q, --qr-port <port>", "Port for QR HTTP server (default: 18927)", parseInt)
         .option("--credentials <path>", "Login from exported credentials file (skip QR)")
@@ -37,6 +38,7 @@ export function registerLoginCommands(program) {
                     if (proxy) info(`Using proxy: ${maskProxy(proxy)}`);
 
                     const { ownId } = await loginWithCredentials(raw, proxy);
+                    if (opts.expectedSender && String(ownId) !== opts.expectedSender) { clearSession(); throw Error('Sai tài khoản đã chọn; chưa lưu phiên. Đăng nhập lại đúng tài khoản.'); }
 
                     let displayName = opts.name || raw.name || "";
                     try {
@@ -70,6 +72,7 @@ export function registerLoginCommands(program) {
                         qrServer = startQrServer(getQRPath(), opts.qrPort || 18927);
                     }
                 });
+                if (opts.expectedSender && String(ownId) !== opts.expectedSender) { clearSession(); throw Error('Sai tài khoản đã chọn; chưa lưu phiên. Đăng nhập lại đúng tài khoản.'); }
 
                 // Fetch display name from Zalo profile
                 let displayName = opts.name || "";

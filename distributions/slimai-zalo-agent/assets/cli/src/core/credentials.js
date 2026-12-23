@@ -1,23 +1,16 @@
 /**
- * Per-account credential storage at ~/.zalo-agent-cli/credentials/
- * All credential files use 0600 permissions (owner read/write only).
+ * Per-account Windows DPAPI credential storage, bound to the current Windows user.
+ * Legacy sessions migrate in place only after encryption and read-back verification.
  */
 
-import { readFileSync, writeFileSync, unlinkSync, existsSync, mkdirSync, chmodSync } from "fs";
+import { createCredentialStore } from './credential-vault.js';
 import { join } from "path";
 import { homedir } from "os";
 
 export const CONFIG_DIR = process.env.SLIMAI_ZALO_HOME || join(homedir(), ".slimai", "zalo", "auth");
 export const CREDENTIALS_DIR = join(CONFIG_DIR, "credentials");
 
-/** Ensure config directories exist. */
-function ensureDirs() {
-    mkdirSync(CREDENTIALS_DIR, { recursive: true });
-}
-
-function credPath(ownId) {
-    return join(CREDENTIALS_DIR, `cred_${ownId}.json`);
-}
+const vault=createCredentialStore(CREDENTIALS_DIR);
 
 /**
  * Save credentials for a specific account.
@@ -26,11 +19,7 @@ function credPath(ownId) {
  * @returns {string} File path
  */
 export function saveCredentials(ownId, creds) {
-    ensureDirs();
-    const target = credPath(ownId);
-    writeFileSync(target, JSON.stringify(creds, null, 2), "utf-8");
-    chmodSync(target, 0o600);
-    return target;
+    return vault.save(ownId,creds);
 }
 
 /**
@@ -39,13 +28,7 @@ export function saveCredentials(ownId, creds) {
  * @returns {object|null}
  */
 export function loadCredentials(ownId) {
-    const target = credPath(ownId);
-    if (!existsSync(target)) return null;
-    try {
-        return JSON.parse(readFileSync(target, "utf-8"));
-    } catch {
-        return null;
-    }
+    return vault.load(ownId);
 }
 
 /**
@@ -54,10 +37,6 @@ export function loadCredentials(ownId) {
  * @returns {boolean}
  */
 export function deleteCredentials(ownId) {
-    const target = credPath(ownId);
-    if (existsSync(target)) {
-        unlinkSync(target);
-        return true;
-    }
-    return false;
+    return vault.remove(ownId);
 }
+export const inspectCredentials=ownId=>vault.inspect(ownId);

@@ -1,12 +1,12 @@
 # Nguồn gốc và phạm vi kiểm thử
 
-Gói SlimAI Zalo Agent 1.0.0 được tổ chức theo [đặc tả mở Agent Skills](https://agentskills.io/specification), gồm SKILL.md, metadata giao diện, script và tài liệu tham chiếu. Đây là tính tương thích định dạng, không phải chứng chỉ ISO hoặc chứng nhận từ Zalo.
+Gói SlimAI Zalo Agent 1.4.0 được tổ chức theo [đặc tả mở Agent Skills](https://agentskills.io/specification), gồm SKILL.md, metadata giao diện, script và tài liệu tham chiếu. Đây là tính tương thích định dạng, không phải chứng chỉ ISO hoặc chứng nhận từ Zalo.
 
 SlimAI là đơn vị đóng gói và duy trì phần skill mới. Lịch sử nguồn và giấy phép MIT bắt buộc nằm trong THIRD_PARTY_NOTICES.md và assets/cli/LICENSE. Không thay giấy phép upstream bằng tuyên bố SlimAI viết toàn bộ mã.
 
 Bản runtime nguồn được khóa theo commit ghi trong thông báo bên thứ ba. Bộ cài tải Node.js 24 LTS từ nodejs.org qua HTTPS, đối chiếu SHA-256 với SHASUMS256.txt cùng máy chủ, rồi dùng npm ci --omit=dev --ignore-scripts. Checksum kiểm tra toàn vẹn theo manifest chính thức, không phải chữ ký độc lập. npm lockfile giữ integrity của từng gói. Không chạy install script của dependency, không cài Git/Python/Zalo PC hoặc thay PATH hệ thống.
 
-QR chỉ nghe trên loopback, không tra IP công khai. Điểm vào SlimAI chỉ đăng ký login/account/msg/friend/group/conv, không đăng ký máy chủ MCP/OA hoặc tự cập nhật upstream. Runtime sử dụng thư mục auth riêng, giới hạn ACL thư mục dữ liệu cho người dùng hiện tại và SYSTEM trên Windows. Cookie vẫn là dữ liệu nhạy cảm ở dạng JSON, chưa được mã hóa bằng kho khóa hệ điều hành.
+QR chỉ nghe trên loopback, không tra IP công khai. Điểm vào SlimAI chỉ đăng ký login/account/msg/friend/group/conv, không đăng ký máy chủ MCP/OA hoặc tự cập nhật upstream. Runtime sử dụng thư mục auth riêng, giới hạn ACL thư mục dữ liệu cho người dùng hiện tại và SYSTEM trên Windows. Từ1.3.0, runtime Windows ghi phiên dưới dạng DPAPI CurrentUser; phiên cũ chuyển tại chỗ sau xác minh mã hóa và đọc lại. Client bên ngoài chỉ được bảo vệ khi đã nâng đúng module và xác minh trạng thái; không tự chép phiên sang runtime khác. Cần cùng người dùng Windows để giải mã.
 
 SDK zca-js dùng giao thức Zalo không chính thức. Tự động hóa tài khoản cá nhân vẫn có thể bị Zalo hạn chế. Không có số tin/ngày hoặc thời gian nghỉ được bảo đảm an toàn. Gói không cung cấp chức năng ngụy trang hành vi hoặc vượt giới hạn. Với triển khai doanh nghiệp dài hạn, đánh giá kênh Zalo OA theo chính sách và quyền gửi tương ứng.
 
