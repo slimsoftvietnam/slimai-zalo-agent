@@ -109,6 +109,14 @@ export function funnel({ events = [], receipts = [], replies = [], conversions =
     if (row.status === 'recipient_blocked') { blocked.add(id); terminal.add(id); }
     if (['unverified', 'text_only', 'needs_review'].includes(row.status)) { uncertain.add(id); terminal.add(id); }
   }
+  const explicitTextImage = new Set();
+  for (const row of rows) {
+    const id = rowId(row), time = eventTime(row);
+    if (!id || !permitted(id,time) || !activity(time) || row.status !== 'accepted') continue;
+    const textId = row.textMsgId || row.msgId;
+    const imageIds = row.imageMsgIds || (row.imageMsgId ? [row.imageMsgId] : []);
+    if (textId && String(textId) !== '0' && Array.isArray(imageIds) && imageIds.length && imageIds.every(x=>x && String(x)!=='0')) explicitTextImage.add(id);
+  }
   const delivered = new Set(), seen = new Set();
   for (const row of receipts) {
     const id = identifier(row.threadId), time = eventTime(row);
@@ -148,7 +156,9 @@ export function funnel({ events = [], receipts = [], replies = [], conversions =
   return {
     date, mode, scope: mode === 'cohort' ? { cohortAttemptDate: date, activityThrough: asOf, from, to }
       : { eventDate: date, timeZone: 'Asia/Ho_Chi_Minh', activityThrough: asOf },
-    attempted: attempt.size, apiAcceptedComplete: full.size, blocked: blocked.size, uncertain: uncertain.size,
+    attempted: attempt.size, apiAcceptedComplete: full.size,
+    contactsWithExplicitTextAndImageIds: explicitTextImage.size,
+    acceptedWithoutExplicitTextImageParts: [...full].filter(id=>!explicitTextImage.has(id)).length, blocked: blocked.size, uncertain: uncertain.size,
     contactsWithAttemptButNoTerminalInWindow: [...attempt].filter(id => !terminal.has(id)).length,
     contactsWithMatchedDeliveryEvidence: delivered.size, contactsWithMatchedSeenEvidence: seen.size,
     contactsWithReply: replied.size, conversationMessageEvents: replyMessages.size,
@@ -157,7 +167,7 @@ export function funnel({ events = [], receipts = [], replies = [], conversions =
     interestedWithEvidence: interested.size, registeredWithEvidence: registered.size, rejectedConversionRecords: rejectedConversions,
     friendInvitationsAttempted: invitations.size, friendInvitationsPendingAtSend: pendingAtSend.size,
     alreadyFriendsObservedAtSend: friendsAtSend.size,
-    note: 'API acceptance is not delivery/read/conversion. Receipt counts require exact contact+message ID and can concern only one part. Reply events may be automated. PendingAtSend is historical, not current friendship status. Missing evidence is unknown.',
+    note: 'apiAcceptedComplete counts accepted status records, including legacy records lacking part evidence; use contactsWithExplicitTextAndImageIds for explicit paired text/image IDs. API acceptance is not delivery/read/conversion. Receipt counts require exact contact+message ID and can concern only one part. Reply events may be automated. PendingAtSend is historical, not current friendship status. Missing evidence is unknown.',
     conversionEvidencePolicy: 'Structured verified provenance is required; this report does not independently query the registration or CRM system.'
   };
 }

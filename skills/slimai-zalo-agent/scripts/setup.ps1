@@ -95,7 +95,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'CLI không vượt qua kiểm tra khởi động.' }
 } finally { Pop-Location; $env:PATH = $previousPath }
 $newConfigPath=$configPath+'.new'
-@{ node = $nodePath; runtime = $runtimeRoot; data = $DataRoot; version = '1.3.0'; installedAt = [DateTime]::UtcNow.ToString('o') } | ConvertTo-Json | Set-Content -LiteralPath $newConfigPath -Encoding UTF8
+@{ node = $nodePath; runtime = $runtimeRoot; data = $DataRoot; version = '1.4.0'; installedAt = [DateTime]::UtcNow.ToString('o') } | ConvertTo-Json | Set-Content -LiteralPath $newConfigPath -Encoding UTF8
 if(Test-Path -LiteralPath $configPath){[IO.File]::Replace($newConfigPath,$configPath,($configPath+'.previous'))}else{Move-Item -LiteralPath $newConfigPath -Destination $configPath}
 } finally {$maintenanceStream.Dispose();Remove-Item -LiteralPath $maintenancePath -Force}
 Write-Host '3/3 Cài xong. Không cần Zalo PC. Chạy scripts\zalo.ps1 login rồi quét QR bằng Zalo điện thoại.'

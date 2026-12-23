@@ -1,6 +1,6 @@
 # Nguồn gốc và phạm vi kiểm thử
 
-Gói SlimAI Zalo Agent 1.3.0 được tổ chức theo [đặc tả mở Agent Skills](https://agentskills.io/specification), gồm SKILL.md, metadata giao diện, script và tài liệu tham chiếu. Đây là tính tương thích định dạng, không phải chứng chỉ ISO hoặc chứng nhận từ Zalo.
+Gói SlimAI Zalo Agent 1.4.0 được tổ chức theo [đặc tả mở Agent Skills](https://agentskills.io/specification), gồm SKILL.md, metadata giao diện, script và tài liệu tham chiếu. Đây là tính tương thích định dạng, không phải chứng chỉ ISO hoặc chứng nhận từ Zalo.
 
 SlimAI là đơn vị đóng gói và duy trì phần skill mới. Lịch sử nguồn và giấy phép MIT bắt buộc nằm trong THIRD_PARTY_NOTICES.md và assets/cli/LICENSE. Không thay giấy phép upstream bằng tuyên bố SlimAI viết toàn bộ mã.
 

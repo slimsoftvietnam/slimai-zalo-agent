@@ -4,7 +4,7 @@ description: Cài đặt và vận hành Zalo qua CLI cho SlimAI, đăng nhập 
 license: MIT
 metadata:
   author: SlimAI
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # SlimAI Zalo Agent
@@ -18,6 +18,14 @@ Ngay sau khi cài hoặc khi user nói “bắt đầu”, chạy `scripts/onboa
 Có 5 shortcut trong thư mục Desktop **SlimAI Zalo Agent**: Bắt đầu, Kiểm tra, Đăng nhập, Hướng dẫn, Hỗ trợ Zalo. `START.cmd` mở trợ lý hướng dẫn. Vướng mắc → mời user nhắn **SlimAI** tại **https://slim.vn/link/zalo**; không tự nhắn hỗ trợ thay user và không gửi QR/cookie/token/dữ liệu khách. Xem [bắt đầu nhanh](references/newstart.md).
 
 Bộ cài tự động dành cho Windows PowerShell 5.1 hoặc PowerShell 7, cần Internet và Zalo trên điện thoại. Không cần Zalo PC, Git hoặc Python. Chưa kiểm thử bộ cài trên macOS/Linux.
+
+## Chủ động xử lý sự cố
+
+Đọc [sổ tay sự cố](references/troubleshooting.md) khi có lỗi hoặc user cần hỗ trợ. Chạy `scripts/run.ps1 troubleshoot --help` để tra bộ phân loại cục bộ. Nêu rõ bước lỗi, phần đã được xác nhận, việc tự xử lý và đúng một bước user cần làm. Tận dụng dữ liệu đã có; không hỏi lại quyền đã được giao. QR: dùng `--expected-sender` khi đã biết tài khoản; chỉ gửi URL sau sự kiện qr_ready được kiểm tra HTTP. Hiển thị ảnh bằng Markdown trong câu trả lời và link mở ảnh, không chỉ output công cụ. Client ngoài phải kiểm tra cổng/binding thực tế, không mặc định có cùng bản vá.
+
+Nhóm đổi tên: tra đúng ID đã lưu, xác minh membership; cập nhật tên có audit nếu cùng nhóm, giữ snapshot và fingerprint. Không sửa ID để qua kiểm tra. User yêu cầu thử tiếp là phạm vi lượt thử cụ thể, không mặc định mở lại lịch hoặc retry người cũ. Trước bước gửi, kiểm lại khóa, quota, sender, opt-out và kết quả chưa rõ.
+
+Báo cáo lịch sử: accepted đơn lẻ chưa chứng minh đủ text và ảnh; dùng chỉ số `contactsWithExplicitTextAndImageIds` khi cần chứng minh hai phần, cùng ghi chú phạm vi.
 
 ## Bắt đầu chủ động
 

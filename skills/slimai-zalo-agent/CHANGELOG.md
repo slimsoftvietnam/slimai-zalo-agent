@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0
+
+- Thêm sổ tay toàn bộ nhóm sự cố đã gặp và hướng dẫn chủ động theo bước; bộ phân loại troubleshoot cục bộ không gửi/API.
+- QR chỉ in đường dẫn ảnh/metadata, không raw base64; kiểm HTTP trang/ảnh trước qr_ready, hỗ trợ cổng tùy chọn và lỗi cổng bận.
+- Login thêm --expected-sender, kiểm đúng tài khoản trước lưu phiên.
+- Báo cáo bổ sung bằng chứng text+ảnh rõ ràng, không gán accepted legacy thành đủ hai phần.
+- Bổ sung hướng dẫn nhóm đổi tên, phục hồi lượt thử khác bật lại lịch, mã123 chưa phân loại và giữ dedup/hold.
+- Giữ SDK/dependency và dữ liệu ngoài gói; không cam kết tăng tỷ lệ nhận tin hoặc tránh khóa.
+
 ## 1.3.0 — 2026-12-03
 
 - Làm mới phạm vi liên hệ theo sự kiện, giữ đúng plan/nhật ký được phép; tránh chờ chu kỳ health mới nhận reply/receipt.

@@ -1,10 +1,10 @@
 ﻿# Usage: ./run.ps1 campaign <plan.json> --limit 1 --send
 $ErrorActionPreference = 'Stop'
 $skillRootForLock=Split-Path $PSScriptRoot -Parent
-if ($args.Count -lt 1 -or $args[0] -notin @('campaign','monitor','friends','bulletin','history','report','doctor','diagnostics','reconcile')) { throw 'Dùng run.ps1 campaign|monitor|friends|bulletin|history|report|doctor|diagnostics|reconcile ...' }
+if ($args.Count -lt 1 -or $args[0] -notin @('campaign','monitor','friends','bulletin','history','report','doctor','diagnostics','reconcile','troubleshoot')) { throw 'Dùng run.ps1 campaign|monitor|friends|bulletin|history|report|doctor|diagnostics|reconcile|troubleshoot ...' }
 $scriptName = $args[0]
 $remaining = @($args | Select-Object -Skip 1)
-if($scriptName -in @('doctor','diagnostics','report','reconcile')){
+if($scriptName -in @('doctor','diagnostics','report','reconcile','troubleshoot')){
     # Read-only: never install, log in or import the selected Zalo client.
     $checkRoot=if($env:SLIMAI_ZALO_DATA){$env:SLIMAI_ZALO_DATA}else{Join-Path $env:LOCALAPPDATA 'SlimAI\ZaloAgent'}
     $checkInstallation=Join-Path $checkRoot 'installation.json'

@@ -1,10 +1,10 @@
-# Hướng dẫn SlimAI Zalo Agent 1.3.0
+# Hướng dẫn SlimAI Zalo Agent 1.4.0
 
 Skill giúp trợ lý AI vận hành Zalo cá nhân qua CLI, ghi kết quả từng bước và theo dõi phản hồi trong phạm vi được phép. Bản hiện hành đã kiểm thử với **Codex trên Windows x64**. Chưa xác minh tích hợp ChatGPT web/Claude; không có MCP server hoặc kết nối một chạm kèm theo.
 
 ## 1. Cài đặt và mở hướng dẫn
 
-1. Tải [ZIP 1.3.0](../distributions/slimai-zalo-agent/downloads/slimai-zalo-agent-1.3.0.zip), giải nén vào thư mục riêng.
+1. Tải [ZIP 1.4.0](../distributions/slimai-zalo-agent/downloads/slimai-zalo-agent-1.4.0.zip), giải nén vào thư mục riêng.
 2. Mở `slimai-zalo-agent`, chạy `INSTALL.cmd`. Bộ cài tự chuẩn bị Node 24, dependency theo lockfile và skill. Không cần Zalo PC, Git hoặc Python.
 3. Giữ nguyên `checksums.sha256` và các tệp trong gói. Bộ cài kiểm toàn bộ manifest, dừng nếu tệp bị đổi hoặc xuất hiện tệp ngoài manifest.
 4. Làm theo trợ lý hướng dẫn hiện sau cài. Mở chat mới trong Codex; nếu skill chưa được nhận, khởi động lại ứng dụng.
@@ -141,7 +141,16 @@ Dữ liệu mặc định nằm ở `%LOCALAPPDATA%\SlimAI\ZaloAgent`, ngoài ZI
 Cập nhật skill có sao lưu, không tự di chuyển dữ liệu legacy hoặc bật lại lịch đã dừng. Khi chỉ cập nhật skill và giữ runtime, xem `install-skill.ps1 -Update -SkipSetup` trong [hướng dẫn nâng cấp](../skills/slimai-zalo-agent/references/upgrade.md).
 
 - [Bắt đầu nhanh](../skills/slimai-zalo-agent/references/newstart.md).
-- [Changelog 1.3.0](../skills/slimai-zalo-agent/CHANGELOG.md).
+- [Changelog 1.4.0](../skills/slimai-zalo-agent/CHANGELOG.md).
 - [Biên bản kiểm tra](../skills/slimai-zalo-agent/references/validation-report.md) — kết quả kiểm thử có phạm vi, không phải cam kết tỷ lệ nhận tin.
 - [Nguồn gốc và giới hạn](../skills/slimai-zalo-agent/references/provenance.md).
-- [CLI 0.1.3 legacy](legacy-cli-0.1.3.md) — luồng cũ riêng, không dùng thay lệnh của skill 1.3.0.
+- [CLI 0.1.3 legacy](legacy-cli-0.1.3.md) — luồng cũ riêng, không dùng thay lệnh của skill 1.4.0.
+## Sự cố và kiểm thử lại bản 1.4
+
+Xem [sổ tay sự cố đầy đủ](../skills/slimai-zalo-agent/references/troubleshooting.md). Nếu biết tài khoản đã chọn: `scripts/zalo.ps1 --json login --expected-sender ID_DA_XAC_MINH`. Agent chỉ gửi URL sau qr_ready, đính kèm ảnh QR trong câu trả lời. Quét xong cần xác nhận trên điện thoại và xác minh phiên.
+
+`run.ps1 troubleshoot incident.json` chỉ đọc tệp mô tả sự cố và hướng dẫn; không gọi API, không gửi hoặc mở lại lịch. Với mã123 phải giữ trạng thái chưa phân loại. Tên nhóm đổi cần đối chiếu cùng ID và membership trước cập nhật metadata.
+
+Báo cáo apiAcceptedComplete là status tương thích lịch sử. Để chứng minh có cả hai mã text và ảnh, xem contactsWithExplicitTextAndImageIds; acceptedWithoutExplicitTextImageParts là phần thiếu bằng chứng hai phần. API có mã vẫn khác khách nhận/đọc.
+
+Cập nhật runtime QR: -SkipSetup chỉ cập nhật skill, chưa vá runtime cũ; dùng INSTALL.cmd/cập nhật runtime trong bảo trì. Client bên ngoài phải kiểm tra riêng.

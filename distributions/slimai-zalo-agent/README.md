@@ -1,9 +1,9 @@
-# Bộ phân phối SlimAI Zalo Agent 1.3.0
+# Bộ phân phối SlimAI Zalo Agent 1.4.0
 
 ## Tải và cài trên Windows
 
-- [ZIP 1.3.0](downloads/slimai-zalo-agent-1.3.0.zip).
-- [SHA-256 của ZIP](downloads/slimai-zalo-agent-1.3.0.zip.sha256).
+- [ZIP 1.4.0](downloads/slimai-zalo-agent-1.4.0.zip).
+- [SHA-256 của ZIP](downloads/slimai-zalo-agent-1.4.0.zip.sha256).
 - [Hướng dẫn sử dụng tiếng Việt](../../docs/huong-dan-su-dung.md).
 
 Giải nén ZIP vào thư mục riêng, mở `slimai-zalo-agent` và chạy **INSTALL.cmd**. Bộ cài kiểm manifest, tự chuẩn bị Node 24 và thư viện theo lockfile, cài skill và tạo 5 shortcut SlimAI. Giữ nguyên mọi tệp trong gói, kể cả `checksums.sha256`; checksum sai hoặc tệp ngoài manifest khiến bộ cài dừng. Không lưu dữ liệu vận hành vào thư mục skill.
@@ -27,7 +27,7 @@ Nguồn hiện hành nằm ở **[skills/slimai-zalo-agent](../../skills/slimai-
 - [Changelog](../../skills/slimai-zalo-agent/CHANGELOG.md), [bằng chứng kiểm thử](../../skills/slimai-zalo-agent/references/validation-report.md), [nguồn gốc và giới hạn](../../skills/slimai-zalo-agent/references/provenance.md).
 - [MIT](../../skills/slimai-zalo-agent/LICENSE) và [thông báo thành phần nguồn mở](../../skills/slimai-zalo-agent/THIRD_PARTY_NOTICES.md).
 
-Các tệp 1.0.0 còn lưu ở thư mục phân phối này là bản lịch sử, không phải nguồn chuẩn 1.3.0. `package.json`/`src/` tại gốc repo thuộc CLI 0.1.3 riêng; cài skill mới không tự nâng CLI cũ hoặc chuyển dữ liệu. Xem [tài liệu legacy](../../docs/legacy-cli-0.1.3.md).
+Các tệp 1.0.0 còn lưu ở thư mục phân phối này là bản lịch sử, không phải nguồn chuẩn 1.4.0. `package.json`/`src/` tại gốc repo thuộc CLI 0.1.3 riêng; cài skill mới không tự nâng CLI cũ hoặc chuyển dữ liệu. Xem [tài liệu legacy](../../docs/legacy-cli-0.1.3.md).
 
 ## Vận hành có kiểm soát
 

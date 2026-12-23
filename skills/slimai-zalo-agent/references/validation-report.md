@@ -1,5 +1,16 @@
 # Biên bản kiểm tra SlimAI Zalo Agent
 
+## 1.4.0
+
+- Bộ cài chạy trong thư mục dữ liệu cách ly: npm ci cài44 gói theo lockfile, CLI báo1.4.0; không đăng nhập hoặc dùng phiên thật.
+- Metadata, HTML/liên kết cục bộ và parser PowerShell đạt.
+
+- Bộ kiểm thử công khai: 79/79 đạt. Kiểm thử mới gồm QR ghi ảnh không lộ base64, cổng chọn động và cổng bận, cache-busting ảnh, HTTP readiness, hướng dẫn mã123/114/251, nhóm đổi tên/phiên/QR và báo cáo legacy thiếu bằng chứng hai phần.
+- Test dùng dữ liệu giả, server QR loopback và DPAPI fixture; không gửi tin, kết bạn hoặc đăng nhập tài khoản thật để kiểm thử bản phát hành.
+- Login có kiểm tra expected-sender trước lưu phiên. Chức năng này cần user quét/xác nhận trên môi trường thực tế; bộ test không thay thế xác minh giao thức Zalo.
+- Sổ tay và hướng dẫn công khai tổng quát hóa sự cố; không chứa dữ liệu khách, QR thật, cookie/token hay đường dẫn máy riêng.
+- Không nâng SDK/dependency, không thay chiến dịch đang vận hành và không cam kết tăng tỷ lệ nhận tin hoặc tránh hạn chế tài khoản.
+
 ## 1.3.0 — 04/12/2026, Windows x64
 
 - Bộ kiểm thử đầy đủ đạt **103/103**. Trong đó có 8 kiểm thử kho thông tin xác thực: chuyển đổi tại chỗ không tạo bản sao dạng rõ, giữ phiên cũ khi mã hóa/quyền truy cập thất bại, chặn sai ngữ cảnh tài khoản, khóa tiến trình và vòng mã hóa/giải mã DPAPI Windows với dữ liệu mẫu không bí mật.

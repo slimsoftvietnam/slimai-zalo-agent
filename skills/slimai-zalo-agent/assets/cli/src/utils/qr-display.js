@@ -9,7 +9,7 @@
  * Display methods:
  * 1. iTerm2/Kitty/WezTerm inline image (renders PNG directly in terminal)
  * 2. Save PNG to config dir
- * 3. Base64 data URL (for IDE/agent preview)
+ * 3. File metadata for agent preview; no raw QR data in logs
  * 4. File path with platform-specific open hint
  */
 
@@ -17,7 +17,7 @@ import { resolve } from "path";
 import { writeFileSync, mkdirSync } from "fs";
 import { platform } from "os";
 import { CONFIG_DIR } from "../core/credentials.js";
-import { info } from "./output.js";
+
 
 const QR_PATH = resolve(CONFIG_DIR, "qr.png");
 
@@ -47,13 +47,8 @@ export function displayQR(event) {
     if (imageB64) {
         try {
             mkdirSync(CONFIG_DIR, { recursive: true });
-            writeFileSync(QR_PATH, Buffer.from(imageB64, "base64"));
-        } catch {}
-    }
-
-    // Also fire-and-forget the zca-js built-in save
-    if (event.actions?.saveToFile) {
-        event.actions.saveToFile(QR_PATH).catch(() => {});
+            writeFileSync(QR_PATH, Buffer.from(imageB64, "base64"), { mode: 0o600 });
+        } catch { throw Error("Không ghi được ảnh QR. Kiểm tra quyền thư mục dữ liệu rồi tạo lại mã."); }
     }
 
     // JSON mode: structured output for AI agents — no terminal escapes, no noise
@@ -62,9 +57,8 @@ export function displayQR(event) {
             console.log(
                 JSON.stringify({
                     event: "qr",
-                    image: imageB64,
                     file: QR_PATH,
-                    dataUrl: `data:image/png;base64,${imageB64}`,
+                    updatedAt: new Date().toISOString(),
                 }),
             );
         }
@@ -73,15 +67,10 @@ export function displayQR(event) {
 
     // Human mode: terminal inline image + hints
     if (imageB64) {
-        // iTerm2/Kitty/WezTerm inline image protocol
-        const b64ForTerm = Buffer.from(imageB64, "base64").toString("base64");
-        process.stdout.write(`\x1b]1337;File=inline=1;width=30;preserveAspectRatio=1:${b64ForTerm}\x07\n`);
-
         const openCmd = getOpenCommand();
-        info(`QR image saved: ${QR_PATH}`);
-        info(`To open: ${openCmd} "${QR_PATH}"`);
-        info("Copy this URL and paste in any browser to view QR:");
-        console.log(`data:image/png;base64,${imageB64}`);
+        console.log(`QR image saved: ${QR_PATH}`);
+        console.log(`To open: ${openCmd} "${QR_PATH}"`);
+        console.log("SlimAI: mở ảnh trên để quét; trợ lý có thể hiển thị ảnh trực tiếp trong chat.");
     }
 }
 

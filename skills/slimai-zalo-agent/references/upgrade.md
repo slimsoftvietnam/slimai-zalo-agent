@@ -1,6 +1,6 @@
 # Nâng cấp và dùng lại phiên CLI
 
-## Nâng cấp lên 1.3.0
+## Nâng cấp lên 1.4.0
 
 Giải nén bản mới ở thư mục khác rồi chạy:
 
@@ -42,3 +42,7 @@ Runtime được cài mới ghi phiên bằng DPAPI CurrentUser. Phiên cũ chuy
 Sau chuyển DPAPI, runtime cũ chưa hỗ trợ định dạng này có thể không đọc được phiên. Giữ kho mã hóa và module tương thích; không xuất phiên dạng rõ để hạ cấp. Máy/người dùng Windows khác có thể cần đăng nhập lại. Khóa có chủ sở hữu còn sống không tự gỡ; khóa thiếu metadata hoặc khóa phục hồi còn sót cần xác minh tiến trình trước khi sửa.
 
 Dùng doctor để kiểm tra trạng thái cục bộ; CLI status xác minh phiên thật. Xem [hướng dẫn vận hành có bằng chứng](reliability.md).
+
+## Áp dụng bản vá QR 1.4
+
+Bản này có thay đổi runtime CLI. Chỉ -SkipSetup chưa cập nhật phần QR của runtime cũ. Dùng INSTALL.cmd/cập nhật runtime trong cửa sổ bảo trì theo quy trình trên. Client CLI bên ngoài không tự được vá; cần xác minh đúng phiên bản và cổng thực tế. Đọc [sổ tay sự cố](troubleshooting.md) và test bằng người nhận đã chọn trước khi mở rộng.

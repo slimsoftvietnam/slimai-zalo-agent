@@ -27,3 +27,9 @@ Mở **SlimAI - Kiem tra** hoặc chạy scripts/run.ps1 doctor --json. Chưa ph
 Khi lỗi, dùng scripts/run.ps1 diagnostics --out <tep-ho-tro-moi.json>. Gói chỉ có trường cho phép, không có danh sách khách, nội dung tin hoặc thông tin xác thực. Nhắn SlimAI tại https://slim.vn/link/zalo để hỗ trợ.
 
 Đọc [kinh nghiệm và xử lý sự cố](reliability.md): dừng nhận có hiệu lực ngay, đối chiếu tin chưa rõ, báo cáo đúng phạm vi và giới hạn của cấu hình riêng.
+
+## Khi gặp sự cố (1.4)
+
+Trợ lý đọc [sổ tay sự cố](troubleshooting.md), tự kiểm tra và nêu đúng một bước tiếp theo. QR chưa thấy thì gửi ảnh trực tiếp trong câu trả lời kèm link mở ảnh. Link chỉ sẵn sàng sau kiểm tra HTTP; quét xong vẫn cần xác nhận trên điện thoại và xác minh tài khoản. User yêu cầu thử lại không tự bật mọi lịch. Xem mục kịch bản test lại trước khi mở rộng.
+
+Khi đã biết sender, đăng nhập bằng `scripts/zalo.ps1 --json login --expected-sender ID_DA_XAC_MINH`. Thay ID bằng tài khoản đã chọn; không dùng giá trị mẫu. Chỉ lưu phiên khi đúng tài khoản.

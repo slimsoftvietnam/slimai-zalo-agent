@@ -1,4 +1,4 @@
-# SlimAI Zalo Agent 1.3.0
+# SlimAI Zalo Agent 1.4.0
 
 Điều khiển Zalo cá nhân bằng trợ lý AI: chuẩn bị lời nhắn và ảnh, gửi trong phạm vi đã được phép, kết bạn theo yêu cầu và theo dõi phản hồi có bằng chứng.
 
@@ -6,12 +6,12 @@
 
 ## Cài nhanh bằng ZIP
 
-1. Tải [slimai-zalo-agent-1.3.0.zip](distributions/slimai-zalo-agent/downloads/slimai-zalo-agent-1.3.0.zip) và giải nén vào một thư mục riêng.
+1. Tải [slimai-zalo-agent-1.4.0.zip](distributions/slimai-zalo-agent/downloads/slimai-zalo-agent-1.4.0.zip) và giải nén vào một thư mục riêng.
 2. Mở thư mục `slimai-zalo-agent` vừa giải nén, chạy **INSTALL.cmd**. Bộ cài kiểm tra manifest, tự chuẩn bị Node 24 và thư viện theo lockfile, tạo 5 shortcut SlimAI rồi hướng dẫn bước tiếp theo.
 3. Nếu chưa có phiên hợp lệ, dùng Zalo trên điện thoại quét QR và xác nhận. Nếu đã chọn client CLI có phiên hợp lệ, dùng lại cấu hình đó; không sao chép cookie/token.
 4. Mở chat mới trong Codex và nhập: **“Dùng $slimai-zalo-agent, kiểm tra sẵn sàng và hướng dẫn tôi bắt đầu.”**
 
-Giữ nguyên các tệp trong gói, kể cả `checksums.sha256`. Bộ cài dừng nếu checksum sai hoặc có tệp ngoài manifest. Dữ liệu vận hành phải nằm ngoài thư mục skill. Có thể đối chiếu thêm [SHA-256 của ZIP](distributions/slimai-zalo-agent/downloads/slimai-zalo-agent-1.3.0.zip.sha256).
+Giữ nguyên các tệp trong gói, kể cả `checksums.sha256`. Bộ cài dừng nếu checksum sai hoặc có tệp ngoài manifest. Dữ liệu vận hành phải nằm ngoài thư mục skill. Có thể đối chiếu thêm [SHA-256 của ZIP](distributions/slimai-zalo-agent/downloads/slimai-zalo-agent-1.4.0.zip.sha256).
 
 ## Có thể làm gì?
 
@@ -57,7 +57,7 @@ Cập nhật skill không tự bật listener, lịch gửi hay chế độ tự
 - [Changelog](skills/slimai-zalo-agent/CHANGELOG.md), [bằng chứng kiểm thử](skills/slimai-zalo-agent/references/validation-report.md) và [nguồn gốc/giới hạn](skills/slimai-zalo-agent/references/provenance.md).
 - [Thông tin bộ phân phối](distributions/slimai-zalo-agent/README.md).
 
-Nguồn đóng gói chuẩn của bản 1.3.0 nằm ở `skills/slimai-zalo-agent`. `package.json`, `src/` và lệnh `slimai-zalo` tại thư mục gốc vẫn thuộc **CLI legacy 0.1.3**, không phải runtime của skill 1.3.0. Xem [tài liệu CLI 0.1.3](docs/legacy-cli-0.1.3.md) nếu đang bảo trì luồng cũ.
+Nguồn đóng gói chuẩn của bản 1.4.0 nằm ở `skills/slimai-zalo-agent`. `package.json`, `src/` và lệnh `slimai-zalo` tại thư mục gốc vẫn thuộc **CLI legacy 0.1.3**, không phải runtime của skill 1.4.0. Xem [tài liệu CLI 0.1.3](docs/legacy-cli-0.1.3.md) nếu đang bảo trì luồng cũ.
 
 ## Kiểm thử từ mã nguồn
 
@@ -67,6 +67,15 @@ Với Node 24 trên Windows, chạy tại gốc repository:
 node --test "skills/slimai-zalo-agent/scripts/*.test.mjs"
 ```
 
-Bộ kiểm thử tự chứa trong repository đạt **74/74**. Kết quả 103 kiểm thử trong biên bản phát hành gồm 74 kiểm thử công khai này và 29 kiểm thử adapter riêng; adapter và dữ liệu vận hành riêng không thuộc gói phân phối. Các kiểm thử dùng dữ liệu mẫu/API giả, không chứng minh mọi yêu cầu thực tế đều được server chấp nhận hoặc người nhận đã đọc.
+Bộ kiểm thử công khai của bản1.4 đạt **79/79**. Biên bản lịch sử1.3 có103 kiểm thử, gồm74 công khai và29 adapter riêng; con số đó không phải số test vừa chạy cho1.4. Các kiểm thử dùng fixture/API giả, không chứng minh mọi yêu cầu thực tế đều được server chấp nhận hay khách đã đọc.
 
 Hỗ trợ chính thức: [Zalo SlimAI](https://slim.vn/link/zalo). Gửi mô tả lỗi, phiên bản và bản diagnostics đã che dữ liệu; không gửi QR, cookie/token, toàn bộ log hoặc danh sách khách. Xem [giấy phép skill](skills/slimai-zalo-agent/LICENSE) và [thông báo thành phần nguồn mở](skills/slimai-zalo-agent/THIRD_PARTY_NOTICES.md).
+
+## Bản 1.4: xử lý sự cố và test lại
+
+- [Sổ tay sự cố](skills/slimai-zalo-agent/references/troubleshooting.md): đăng nhập/QR, nhóm đổi tên, text/ảnh lỗi từng phần, mã114/123/231/251, listener, lịch, checksum và dữ liệu lịch sử.
+- QR chỉ phát metadata ảnh, xác minh HTTP trước qr_ready; login có --expected-sender để tránh lưu nhầm tài khoản.
+- troubleshoot là bộ hướng dẫn cục bộ, không tự gửi, bỏ hold hoặc bật lịch. Báo cáo thêm bằng chứng text+ảnh rõ ràng, giữ chỉ số accepted lịch sử tương thích.
+- 79/79 kiểm thử công khai đạt cho bản 1.4. Test bằng fixture, không phải cam kết giao thức Zalo luôn hoạt động.
+
+Test lại: tải ZIP1.4 → INSTALL.cmd → SlimAI - Bắt đầu → đăng nhập đúng tài khoản khi cần → chọn một người đã đồng ý và xem trước → yêu cầu gửi đúng1người → xem riêng text/ảnh → yêu cầu kết bạn nếu cần. Không bật lịch hoặc mở rộng danh sách chỉ vì cài bản mới.

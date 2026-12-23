@@ -45,3 +45,7 @@ DPAPI CurrentUser gắn phiên với người dùng Windows hiện tại. Phiên
 `scripts/run.ps1 diagnostics --help` tạo gói hỗ trợ theo danh sách trường cho phép. Không gửi QR, cookie, token, danh sách khách, nội dung hội thoại hoặc cả thư mục dữ liệu. Giữ journal/SQLite cho chống trùng; không tự xóa lịch sử để làm sạch trạng thái. Checksum kiểm tra toàn vẹn, chưa thay chữ ký nhà phát hành.
 
 Hỗ trợ: [Zalo SlimAI](https://slim.vn/link/zalo), kèm phiên bản, mã lỗi và chẩn đoán đã che dữ liệu.
+
+## Sổ tay 1.4
+
+Đọc [toàn bộ tình huống và hướng dẫn khắc phục](troubleshooting.md). Chỉ số accepted cũ không đủ chứng minh text+ảnh; báo cáo 1.4 thêm contactsWithExplicitTextAndImageIds, giữ ý nghĩa status cũ để tương thích.
